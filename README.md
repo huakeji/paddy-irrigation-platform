@@ -87,14 +87,21 @@
 
 每个阶段包括：
 
-| 参数 | 含义 |
-|---|---|
-| 开始 / 结束 | 阶段起止日期（月/日） |
-| hmin / hmax | 适宜水层下限 / 上限（mm）：低于 hmin 需要灌水，灌到 hmax 为止 |
-| Hp | 雨后蓄水上限，超过应排水 |
-| Hc | 受涝警戒水层，超过会影响产量 |
-| Kc | 作物系数，用来计算作物需水 |
-| λ | 该阶段对缺水的敏感程度；晒田、黄熟落干期为 0 |
+<div align="center">
+<table width="100%">
+<thead>
+<tr><th align="center" width="210">参数</th><th align="center" width="700">含义</th></tr>
+</thead>
+<tbody>
+<tr><td align="center">开始 / 结束</td><td align="center">阶段起止日期（月/日）</td></tr>
+<tr><td align="center">hmin / hmax</td><td align="center">适宜水层下限 / 上限（mm）：低于 hmin 需要灌水，灌到 hmax 为止</td></tr>
+<tr><td align="center">Hp</td><td align="center">雨后蓄水上限，超过应排水</td></tr>
+<tr><td align="center">Hc</td><td align="center">受涝警戒水层，超过会影响产量</td></tr>
+<tr><td align="center">Kc</td><td align="center">作物系数，用来计算作物需水</td></tr>
+<tr><td align="center">λ</td><td align="center">该阶段对缺水的敏感程度；晒田、黄熟落干期为 0</td></tr>
+</tbody>
+</table>
+</div>
 
 - 阶段名称从下拉框选择（返青期、分蘖早期……），同一方案里已有的阶段不能重复添加。
 - 「AI 生成基准参数」可以按地点和作物先生成一版参考值，再手动修改。
@@ -152,18 +159,32 @@
 <img src="docs/screenshots/06-训练与模型库.png" width="880" alt="训练与模型库">
 </div>
 
-| 模型类型 | 适合 | 特点 |
-|---|---|---|
-| **稳产模型**（默认） | 优先保证产量 | 严格守住适宜水层，灌溉次数相对多、每次水量相对少 |
-| **节水模型** | 希望省水、少下田操作 | 奖励里对每次灌排操作和用水量扣分，倾向于少次、每次多灌，总用水更少 |
+<div align="center">
+<table width="100%">
+<thead>
+<tr><th align="center" width="240">模型类型</th><th align="center" width="240">适合</th><th align="center" width="430">特点</th></tr>
+</thead>
+<tbody>
+<tr><td align="center"><strong>稳产模型</strong>（默认）</td><td align="center">优先保证产量</td><td align="center">严格守住适宜水层，灌溉次数相对多、每次水量相对少</td></tr>
+<tr><td align="center"><strong>节水模型</strong></td><td align="center">希望省水、少下田操作</td><td align="center">奖励里对每次灌排操作和用水量扣分，倾向于少次、每次多灌，总用水更少</td></tr>
+</tbody>
+</table>
+</div>
 
 两种模型只是奖励不同，其他训练设置完全一样。以武汉晚稻（泰优398）为例，训练 5000 回合、用历史真实年份逐年评估的平均值：
 
-| | 灌水量 | 排水量 | 灌溉次数 | 缺水风险因子 |
-|---|---|---|---|---|
-| 固定水层规则 | 293 mm | 178 mm | 8.0 次 | 100% |
-| 稳产模型 | 259 mm | 99 mm | 7.4 次 | 100% |
-| 节水模型 | 224 mm | 67 mm | 4.1 次 | 100% |
+<div align="center">
+<table width="100%">
+<thead>
+<tr><th align="center" width="240"></th><th align="center" width="150">灌水量</th><th align="center" width="150">排水量</th><th align="center" width="150">灌溉次数</th><th align="center" width="220">缺水风险因子</th></tr>
+</thead>
+<tbody>
+<tr><td align="center">固定水层规则</td><td align="center">293 mm</td><td align="center">178 mm</td><td align="center">8.0 次</td><td align="center">100%</td></tr>
+<tr><td align="center">稳产模型</td><td align="center">259 mm</td><td align="center">99 mm</td><td align="center">7.4 次</td><td align="center">100%</td></tr>
+<tr><td align="center">节水模型</td><td align="center">224 mm</td><td align="center">67 mm</td><td align="center">4.1 次</td><td align="center">100%</td></tr>
+</tbody>
+</table>
+</div>
 
 > 不同站点效果会有差别，建议两种都训练，在整季评估里比较后再选用。
 
@@ -266,15 +287,22 @@
 
 两个都能用，但擅长的事情不同：
 
-| | 网页版 | 本地软件 |
-|---|---|---|
-| 打开方式 | 浏览器直接用，不用安装 | 下载安装，约 200–240 MB |
-| 查看站点数据、地图 | ✅ | ✅ |
-| 智能决策、迁移学习决策、整季评估 | ✅ | ✅ |
-| **训练 PPO 模型** | ⚠️ **跑在服务器上，多人同时训练会排队甚至卡住** | ✅ **用本机算力，不排队** |
-| 数据生成（尤其批量多站点） | ⚠️ 同上，占用服务器 | ✅ 本机跑 |
-| 人在回路微调 | ⚠️ 同上 | ✅ 本机跑 |
-| 训练结果存放 | 服务器 | 你自己的电脑 |
+<div align="center">
+<table width="100%">
+<thead>
+<tr><th align="center" width="250"></th><th align="center" width="330">网页版</th><th align="center" width="330">本地软件</th></tr>
+</thead>
+<tbody>
+<tr><td align="center">打开方式</td><td align="center">浏览器直接用，不用安装</td><td align="center">下载安装，约 200–240 MB</td></tr>
+<tr><td align="center">查看站点数据、地图</td><td align="center">✅</td><td align="center">✅</td></tr>
+<tr><td align="center">智能决策、迁移学习决策、整季评估</td><td align="center">✅</td><td align="center">✅</td></tr>
+<tr><td align="center"><strong>训练 PPO 模型</strong></td><td align="center">⚠️ <strong>跑在服务器上，多人同时训练会排队甚至卡住</strong></td><td align="center">✅ <strong>用本机算力，不排队</strong></td></tr>
+<tr><td align="center">数据生成（尤其批量多站点）</td><td align="center">⚠️ 同上，占用服务器</td><td align="center">✅ 本机跑</td></tr>
+<tr><td align="center">人在回路微调</td><td align="center">⚠️ 同上</td><td align="center">✅ 本机跑</td></tr>
+<tr><td align="center">训练结果存放</td><td align="center">服务器</td><td align="center">你自己的电脑</td></tr>
+</tbody>
+</table>
+</div>
 
 **结论**：只是想看看效果、查数据、出几条灌排决策 —— 用[网页版](https://app.paddy-intelligence.xyz)最省事。
 
@@ -286,11 +314,18 @@
 
 到 [**Releases**](../../releases/latest) 页下载对应系统的安装包。
 
-| 系统 | 文件 | 说明 |
-|---|---|---|
-| macOS (Apple Silicon) | `CropRLDecision-macOS-arm64.zip` | 解压后打开 `智灌珈田.app` |
-| Windows x64 | `CropRLDecision-Setup.exe` | 双击安装（**推荐**），自动创建桌面与开始菜单快捷方式 |
-| Windows x64 | `CropRLDecision-Windows-x64.zip` | 免安装，解压后运行 `CropRLDecision.exe` |
+<div align="center">
+<table width="100%">
+<thead>
+<tr><th align="center" width="230">系统</th><th align="center" width="370">文件</th><th align="center" width="310">说明</th></tr>
+</thead>
+<tbody>
+<tr><td align="center">macOS (Apple Silicon)</td><td align="center"><code>CropRLDecision-macOS-arm64.zip</code></td><td align="center">解压后打开 <code>智灌珈田.app</code></td></tr>
+<tr><td align="center">Windows x64</td><td align="center"><code>CropRLDecision-Setup.exe</code></td><td align="center">双击安装（<strong>推荐</strong>），自动创建桌面与开始菜单快捷方式</td></tr>
+<tr><td align="center">Windows x64</td><td align="center"><code>CropRLDecision-Windows-x64.zip</code></td><td align="center">免安装，解压后运行 <code>CropRLDecision.exe</code></td></tr>
+</tbody>
+</table>
+</div>
 
 ## 首次打开被系统拦下？属正常现象
 
@@ -371,14 +406,21 @@ Get-ChildItem -Path '解压目录' -Recurse | Unblock-File
 
 软件中几个指标的名称需要准确理解，请勿误用：
 
-| 指标 | 含义 |
-|---|---|
-| `YRF_drought` | **缺水产量影响风险因子**，越接近 100% 表示缺水影响风险越低。**不是实测产量** |
-| `Fs` | **受涝产量影响风险敏感性**。**不是实测产量** |
-| 水分胁迫天数 | 田间缺水、作物耗水受限的天数，只统计对产量敏感的生育期（不含晒田、黄熟落干期） |
-| 超 Hc 深度–日积分 | Σmax(日末水层 − Hc, 0)，受涝暴露的诊断量 |
-| 管理水量 | 灌溉量与排水量之和的派生指标 |
-| ET₀ | 参考作物蒸散量 |
+<div align="center">
+<table width="100%">
+<thead>
+<tr><th align="center" width="260">指标</th><th align="center" width="650">含义</th></tr>
+</thead>
+<tbody>
+<tr><td align="center"><code>YRF_drought</code></td><td align="center"><strong>缺水产量影响风险因子</strong>，越接近 100% 表示缺水影响风险越低。<strong>不是实测产量</strong></td></tr>
+<tr><td align="center"><code>Fs</code></td><td align="center"><strong>受涝产量影响风险敏感性</strong>。<strong>不是实测产量</strong></td></tr>
+<tr><td align="center">水分胁迫天数</td><td align="center">田间缺水、作物耗水受限的天数，只统计对产量敏感的生育期（不含晒田、黄熟落干期）</td></tr>
+<tr><td align="center">超 Hc 深度–日积分</td><td align="center">Σmax(日末水层 − Hc, 0)，受涝暴露的诊断量</td></tr>
+<tr><td align="center">管理水量</td><td align="center">灌溉量与排水量之和的派生指标</td></tr>
+<tr><td align="center">ET₀</td><td align="center">参考作物蒸散量</td></tr>
+</tbody>
+</table>
+</div>
 
 决策建议仅供参考，实际灌排请结合田间实况与当地农技指导。
 
