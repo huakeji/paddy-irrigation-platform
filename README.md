@@ -90,7 +90,7 @@
 <div align="center">
 <table width="100%">
 <thead>
-<tr><th align="center" width="210">参数</th><th align="center" width="700">含义</th></tr>
+<tr><th align="center" width="233">参数</th><th align="center" width="777">含义</th></tr>
 </thead>
 <tbody>
 <tr><td align="center">开始 / 结束</td><td align="center">阶段起止日期（月/日）</td></tr>
@@ -162,7 +162,7 @@
 <div align="center">
 <table width="100%">
 <thead>
-<tr><th align="center" width="240">模型类型</th><th align="center" width="240">适合</th><th align="center" width="430">特点</th></tr>
+<tr><th align="center" width="266">模型类型</th><th align="center" width="266">适合</th><th align="center" width="478">特点</th></tr>
 </thead>
 <tbody>
 <tr><td align="center"><strong>稳产模型</strong>（默认）</td><td align="center">优先保证产量</td><td align="center">严格守住适宜水层，灌溉次数相对多、每次水量相对少</td></tr>
@@ -176,7 +176,7 @@
 <div align="center">
 <table width="100%">
 <thead>
-<tr><th align="center" width="240"></th><th align="center" width="150">灌水量</th><th align="center" width="150">排水量</th><th align="center" width="150">灌溉次数</th><th align="center" width="220">缺水风险因子</th></tr>
+<tr><th align="center" width="266"></th><th align="center" width="166">灌水量</th><th align="center" width="166">排水量</th><th align="center" width="166">灌溉次数</th><th align="center" width="246">缺水风险因子</th></tr>
 </thead>
 <tbody>
 <tr><td align="center">固定水层规则</td><td align="center">293 mm</td><td align="center">178 mm</td><td align="center">8.0 次</td><td align="center">100%</td></tr>
@@ -290,7 +290,7 @@
 <div align="center">
 <table width="100%">
 <thead>
-<tr><th align="center" width="250"></th><th align="center" width="330">网页版</th><th align="center" width="330">本地软件</th></tr>
+<tr><th align="center" width="277"></th><th align="center" width="366">网页版</th><th align="center" width="367">本地软件</th></tr>
 </thead>
 <tbody>
 <tr><td align="center">打开方式</td><td align="center">浏览器直接用，不用安装</td><td align="center">下载安装，约 200–240 MB</td></tr>
@@ -317,7 +317,7 @@
 <div align="center">
 <table width="100%">
 <thead>
-<tr><th align="center" width="230">系统</th><th align="center" width="370">文件</th><th align="center" width="310">说明</th></tr>
+<tr><th align="center" width="255">系统</th><th align="center" width="411">文件</th><th align="center" width="344">说明</th></tr>
 </thead>
 <tbody>
 <tr><td align="center">macOS (Apple Silicon)</td><td align="center"><code>CropRLDecision-macOS-arm64.zip</code></td><td align="center">解压后打开 <code>智灌珈田.app</code></td></tr>
@@ -409,7 +409,7 @@ Get-ChildItem -Path '解压目录' -Recurse | Unblock-File
 <div align="center">
 <table width="100%">
 <thead>
-<tr><th align="center" width="260">指标</th><th align="center" width="650">含义</th></tr>
+<tr><th align="center" width="289">指标</th><th align="center" width="721">含义</th></tr>
 </thead>
 <tbody>
 <tr><td align="center"><code>YRF_drought</code></td><td align="center"><strong>缺水产量影响风险因子</strong>，越接近 100% 表示缺水影响风险越低。<strong>不是实测产量</strong></td></tr>
